@@ -1,3 +1,4 @@
+V2.0: synthetic tests executed in V8 with Node API compatibility shim (not Nextin device)
 PASS URL match https://app.bilibili.com/x/v2/feed/index
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story/cart
@@ -11,7 +12,6 @@ PASS URL match https://app.bilibili.com/x/v2/feed/index?foo=1
 PASS URL match https://app.bilibili.com:443/x/v2/feed/index
 PASS URL exclude https://app.bilibili.com/x/v2/feed/index/relate/story
 PASS URL exclude https://app.bilibili.com/x/v2/feed/index/other
-PASS URL exclude https://app.bilibili.com/x/resource/show/tab/v2
 PASS URL exclude https://app.bilibili.com/x/v2/account/myinfo
 PASS URL exclude https://app.bilibili.com/x/v2/splash/listOther
 PASS URL exclude https://grpc.biliapi.net/bilibili.app.viewunite.v1.View/View
@@ -54,7 +54,6 @@ PASS Regression passthrough
 PASS Regression passthrough {"code":0,"data":{"items":[{"card_goto":
 PASS Regression passthrough {"code":-101,"data":{"items":[{"is_ad":t
 PASS Regression passthrough {"code":0,"data":null}
-PASS Regression untargeted https://app.bilibili.com/x/resource/show/tab/v2
 PASS Regression untargeted https://app.bilibili.com/x/v2/account/myinfo
 PASS Regression untargeted https://app.bilibili.com/x/v2/feed/index/relate/story
 PASS Regression untargeted https://app.bilibili.com.evil.test/x/v2/feed/index
@@ -72,4 +71,29 @@ PASS NewRegression {"title":"创作推广教程"}
 PASS NewRegression {"badge":{"text":"推广技巧"}}
 PASS NewRegression {"ad_info":{"creative_content":{}}}
 PASS NewRegression {"creative_id":0}
-SUMMARY {"URL":{"pass":21,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":25,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0}}
+PASS V2URL https://app.bilibili.com/x/resource/show/tab/v2
+PASS V2URL https://app.bilibili.com/x/resource/show/tab
+PASS V2URL https://app.biliapi.net/x/v2/feed/index
+PASS V2URL https://app.biliapi.net/x/v2/feed/index/story
+PASS V2URL https://app.biliapi.net/x/resource/show/tab/v2
+PASS V2URL exclude https://app.bilibili.com/x/resource/show/tab/v2/extra
+PASS V2URL exclude https://app.bilibili.com/x/resource/show/tab/v3
+PASS V2URL exclude https://app.biliapi.net.evil.test/x/v2/feed/index
+PASS V2Nav remove mall only and preserve safety
+PASS V2Nav tab id
+PASS V2Nav ordinary navigation unchanged
+PASS V2Mall {"goto":"mall"}
+PASS V2Mall {"card_goto":"mall_goods"}
+PASS V2Mall {"uri":"bilibili://mall/home"}
+PASS V2Mall {"jump_url":"https://mall.bilibili.com/detail"}
+PASS V2Mall {"badge":{"text":"会员购"}}
+PASS V2Safe {"title":"会员购测评"}
+PASS V2Safe {"uri":"https://mall.bilibili.com.evil.test/detail"}
+PASS V2Safe {"goto":"normal","title":"红果短剧"}
+PASS V2Safe {"ad_info":{"is_ad_loc":true}}
+PASS V2Safe {"badge":{"text":"会员购测评"}}
+PASS V2Cart dedicated ad anchor
+PASS V2Cart unrecognized anchor retained
+PASS V2Live nested ad flag
+PASS V2Alias alternate host
+SUMMARY {"URL":{"pass":20,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":24,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0},"V2URL":{"pass":8,"fail":0},"V2Nav":{"pass":3,"fail":0},"V2Mall":{"pass":5,"fail":0},"V2Safe":{"pass":5,"fail":0},"V2Cart":{"pass":2,"fail":0},"V2Live":{"pass":1,"fail":0},"V2Alias":{"pass":1,"fail":0}}

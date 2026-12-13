@@ -62,4 +62,14 @@ PASS Regression nonad cart
 PASS Regression large payload guard
 PASS Regression safety fields retained
 PASS Regression idempotence
-SUMMARY {"URL":{"pass":21,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":25,"fail":0}}
+PASS NewAds badge
+PASS NewAds reason
+PASS NewAds badgeArray
+PASS NewAds creative
+PASS NewAds creativeContent
+PASS NewRegression {"title":"红果短剧","rcmd_reason_style":{"text":"热门"}}
+PASS NewRegression {"title":"创作推广教程"}
+PASS NewRegression {"badge":{"text":"推广技巧"}}
+PASS NewRegression {"ad_info":{"creative_content":{}}}
+PASS NewRegression {"creative_id":0}
+SUMMARY {"URL":{"pass":21,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":25,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0}}

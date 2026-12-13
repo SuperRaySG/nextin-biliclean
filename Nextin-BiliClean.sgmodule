@@ -1,6 +1,6 @@
-#!name=Nextin BiliClean 1.1
-#!desc=JSON ad-only; retain existing verified navigation rule
+#!name=Nextin BiliClean 2.0
+#!desc=JSON ads and member-shop; original standalone script
 [Script]
-BiliClean = type=http-response, pattern=^https://(?:app\.bilibili\.com(?::443)?/x/v2/(?:feed/index(?:/story(?:/cart)?)?|splash/(?:list|show|brand/list|event/list2))|api\.live\.bilibili\.com(?::443)?/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoByRoom))(?:\?|$), requires-body=true, binary-body-mode=false, max-size=3145728, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/6a5fa67f4653210297cb0ba50d9ad2d47f098ba5/Nextin-BiliClean.js
+BiliClean = type=http-response, pattern=^https://(?:(?:app\.bilibili\.com|app\.biliapi\.net)(?::443)?/x/(?:resource/show/tab(?:/v2)?|v2/(?:feed/index(?:/story(?:/cart)?)?|splash/(?:list|show|brand/list|event/list2)))|api\.live\.bilibili\.com(?::443)?/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoByRoom))(?:\?|$), requires-body=true, binary-body-mode=false, max-size=3145728, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b448e4e2f40bcacaf5361d70cfdcba259de3ab27/Nextin-BiliClean.js
 [MITM]
-hostname = app.bilibili.com, api.live.bilibili.com
+hostname = app.bilibili.com, app.biliapi.net, api.live.bilibili.com

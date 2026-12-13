@@ -34,4 +34,6 @@ test('Regression','nonad cart',()=>{let raw=wrap({anchor:{id:1},other:2});assert
 test('Regression','large payload guard',()=>{let raw=wrap({items:[a],padding:'x'.repeat(3145728)});assert.equal(run(feed,raw),raw);});
 test('Regression','safety fields retained',()=>{let input={items:[a,n],teenagers_mode:1,content_filter:{enabled:true},account:{id:9}};assert.deepEqual(JSON.parse(run(story,wrap(input))).data,{...input,items:[n]});});
 test('Regression','idempotence',()=>{let raw=wrap({items:[a,n]});let once=run(story,raw);assert.equal(run(story,once),once);});
+for (const [label,ad] of Object.entries({badge:{badge:{text:'创作推广'}},reason:{rcmd_reason_style:{text:'广告'}},badgeArray:{cover_badge:[{text:'创作推广'}]},creative:{creative_id:123},creativeContent:{ad_info:{creative_content:{title:'红果短剧'}}}})) test('NewAds',label,()=>assert.deepEqual(items([n,ad]),[n]));
+for (const record of [{title:'红果短剧',rcmd_reason_style:{text:'热门'}},{title:'创作推广教程'},{badge:{text:'推广技巧'}},{ad_info:{creative_content:{}}},{creative_id:0}]) test('NewRegression',JSON.stringify(record),()=>assert.deepEqual(items([a,record]),[record]));
 console.log('SUMMARY',JSON.stringify(groups));if(Object.values(groups).some(x=>x.fail))process.exitCode=1;

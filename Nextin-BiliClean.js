@@ -1,4 +1,4 @@
-/* Nextin BiliClean 1.1 - original ad-only JSON response handler.
+/* Nextin BiliClean 2.0 - original ad-only JSON response handler.
  * No external libraries, outbound requests, persistence or account changes.
  * References: historical Cuttlefish endpoint map; UserC23 iOS 9.16.x analysis.
  */
@@ -6,7 +6,7 @@
   'use strict';
   var output = {};
   function log(message) {
-    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 1.1] ' + message); } catch (_) {}
+    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 2.0] ' + message); } catch (_) {}
   }
   try {
     var raw = $response.body;
@@ -14,14 +14,15 @@
     var m = /^https:\/\/([^\/?#:]+)(?::443)?(\/[^?#]*)(?:\?[^#]*)?$/.exec(url);
     if (!m || typeof raw !== 'string' || !raw || raw.length > 3145728) return $done(output);
     var host = m[1], path = m[2];
-    var app = host === 'app.bilibili.com';
+    var app = host === 'app.bilibili.com' || host === 'app.biliapi.net';
     var live = host === 'api.live.bilibili.com';
     var feed = app && /^\/x\/v2\/feed\/index(?:\/story)?$/.test(path);
     var splash = app && /^\/x\/v2\/splash\/(?:list|show|brand\/list|event\/list2)$/.test(path);
+    var nav = app && /^\/x\/resource\/show\/tab(?:\/v2)?$/.test(path);
     var cart = app && path === '/x/v2/feed/index/story/cart';
     var liveFeed = live && path === '/xlive/app-interface/v2/index/feed';
     var liveRoom = live && path === '/xlive/app-room/v1/index/getInfoByRoom';
-    if (!(feed || splash || cart || liveFeed || liveRoom)) return $done(output);
+    if (!(feed || splash || nav || cart || liveFeed || liveRoom)) return $done(output);
     log(path + " received; length=" + raw.length);
 
     // Preserve exact numeric tokens (including 64-bit IDs), not rounded JS numbers.
@@ -48,6 +49,24 @@
       if (obj(x)) return [x.text, x.content, x.name].some(badge);
       return typeof x === 'string' && /^(?:广告|创作推广|商业推广|赞助推广|推广|Ad|Sponsored)$/i.test(x.trim());
     }
+    function mallLink(x) {
+      return typeof x === 'string' && /^(?:bilibili:\/\/mall(?:[\/?]|$)|https?:\/\/mall\.bilibili\.com(?:[\/?]|$))/i.test(x);
+    }
+    function mallType(x) { return typeof x === 'string' && /^mall(?:_|$)/i.test(x); }
+    function mallBadge(x) {
+      if (Array.isArray(x)) return x.some(mallBadge);
+      if (obj(x)) return [x.text, x.content, x.name].some(mallBadge);
+      return typeof x === 'string' && x.trim() === '会员购';
+    }
+    function mallCard(x) {
+      if (!obj(x)) return false;
+      return [x.goto,x.card_goto,x.card_type].some(mallType) ||
+        [x.uri,x.url,x.jump_url,x.schema].some(mallLink) ||
+        [x.badge,x.badge_style,x.cover_badge,x.rcmd_reason_style].some(mallBadge);
+    }
+    function mallNav(x) {
+      return obj(x) && (x.name === '会员购' || x.tab_id === '会员购Bottom' || mallLink(x.uri));
+    }
     function adCard(x) {
       if (!obj(x)) return false;
       var a = obj(x.ad_info) ? x.ad_info : {};
@@ -65,17 +84,26 @@
     }
     function empty(o, k) { if (Array.isArray(o[k]) && o[k].length) { o[k] = []; changed = true; } }
     function remove(o, k) { if (Object.prototype.hasOwnProperty.call(o, k)) { delete o[k]; changed = true; } }
-    if (feed) {
+    if (nav) {
+      if (Array.isArray(d.bottom)) {
+        var count = d.bottom.length;
+        filter(d, 'bottom', mallNav);
+        if (count !== d.bottom.length) d.bottom.forEach(function (x,i) {
+          if (obj(x) && typeof x.pos === 'string' && x.pos.indexOf(prefix) === 0) x.pos = i+1;
+        });
+        log('navigation removed=' + (count-d.bottom.length));
+      }
+    } else if (feed) {
       var before = Array.isArray(d.items) ? d.items.length : -1;
-      filter(d, 'items', adCard);
+      filter(d, 'items', function (x) { return adCard(x) || mallCard(x); });
       log(path + ' items=' + before + ' removed=' + (before < 0 ? 0 : before - d.items.length));
     } else if (splash) {
       ['list', 'show', 'keep_ids'].forEach(function (k) { empty(d, k); });
     } else if (cart) {
-      if (obj(d.anchor) && adCard(d.anchor)) remove(d, 'anchor');
+      if (obj(d.anchor) && (adCard(d.anchor) || mallCard(d.anchor) || (obj(d.anchor.ad_info) && Object.keys(d.anchor.ad_info).length > 0))) remove(d, 'anchor');
     } else if (liveFeed) {
       filter(d, 'card_list', function (x) {
-        return adCard(x) || (obj(x) && x.card_type === 'banner_v2' && Array.isArray(x.list) && x.list.length > 0 && x.list.every(function (b) { return obj(b) && numeric(b.ad_order_id) > 0; }));
+        return adCard(x) || (obj(x) && obj(x.card_data) && obj(x.card_data.small_card_v1) && flag(x.card_data.small_card_v1.is_ad)) || (obj(x) && x.card_type === 'banner_v2' && Array.isArray(x.list) && x.list.length > 0 && x.list.every(function (b) { return obj(b) && numeric(b.ad_order_id) > 0; }));
       });
     } else if (liveRoom) {
       if (obj(d.ad_livegame_info) && flag(d.ad_livegame_info.is_ad)) remove(d, 'ad_livegame_info');

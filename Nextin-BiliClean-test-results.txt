@@ -1,0 +1,65 @@
+PASS URL match https://app.bilibili.com/x/v2/feed/index
+PASS URL match https://app.bilibili.com/x/v2/feed/index/story
+PASS URL match https://app.bilibili.com/x/v2/feed/index/story/cart
+PASS URL match https://app.bilibili.com/x/v2/splash/list
+PASS URL match https://app.bilibili.com/x/v2/splash/show
+PASS URL match https://app.bilibili.com/x/v2/splash/brand/list
+PASS URL match https://app.bilibili.com/x/v2/splash/event/list2
+PASS URL match https://api.live.bilibili.com/xlive/app-interface/v2/index/feed
+PASS URL match https://api.live.bilibili.com/xlive/app-room/v1/index/getInfoByRoom
+PASS URL match https://app.bilibili.com/x/v2/feed/index?foo=1
+PASS URL match https://app.bilibili.com:443/x/v2/feed/index
+PASS URL exclude https://app.bilibili.com/x/v2/feed/index/relate/story
+PASS URL exclude https://app.bilibili.com/x/v2/feed/index/other
+PASS URL exclude https://app.bilibili.com/x/resource/show/tab/v2
+PASS URL exclude https://app.bilibili.com/x/v2/account/myinfo
+PASS URL exclude https://app.bilibili.com/x/v2/splash/listOther
+PASS URL exclude https://grpc.biliapi.net/bilibili.app.viewunite.v1.View/View
+PASS URL exclude https://app.bilibili.com.evil.test/x/v2/feed/index
+PASS URL exclude https://app.bilibili.com:444/x/v2/feed/index
+PASS URL exclude https://app.bilibili.com/x/v2/feed/index/story/cartExtra
+PASS URL exclude https://app.bilibili.com/x/v2/feed/index2
+PASS Ads vertical
+PASS Ads live
+PASS Ads picture
+PASS Ads home
+PASS Ads nested
+PASS Ads flag
+PASS Ads numeric
+PASS Ads creative
+PASS Ads type
+PASS Ads all advertisements
+PASS Ads home feed
+PASS Ads cart advertising anchor
+PASS Ads splash list
+PASS Ads splash show
+PASS Ads splash brand/list
+PASS Ads splash event/list2
+PASS Ads live ad card
+PASS Ads live game ad
+PASS Regression normal
+PASS Regression normalLive
+PASS Regression zero
+PASS Regression falseFlag
+PASS Regression nullInfo
+PASS Regression title
+PASS Regression unknown
+PASS Regression null
+PASS Regression large ID exact
+PASS Regression marker collision
+PASS Regression escaped marker collision
+PASS Regression passthrough {broken
+PASS Regression passthrough <html>
+PASS Regression passthrough 
+PASS Regression passthrough {"code":0,"data":{"items":[{"card_goto":
+PASS Regression passthrough {"code":-101,"data":{"items":[{"is_ad":t
+PASS Regression passthrough {"code":0,"data":null}
+PASS Regression untargeted https://app.bilibili.com/x/resource/show/tab/v2
+PASS Regression untargeted https://app.bilibili.com/x/v2/account/myinfo
+PASS Regression untargeted https://app.bilibili.com/x/v2/feed/index/relate/story
+PASS Regression untargeted https://app.bilibili.com.evil.test/x/v2/feed/index
+PASS Regression nonad cart
+PASS Regression large payload guard
+PASS Regression safety fields retained
+PASS Regression idempotence
+SUMMARY {"URL":{"pass":21,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":25,"fail":0}}

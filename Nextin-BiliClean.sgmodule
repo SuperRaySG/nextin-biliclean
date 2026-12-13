@@ -1,0 +1,6 @@
+#!name=Nextin BiliClean 1.0
+#!desc=JSON ad-only; replace SCRIPT_URL before importing; retain existing verified navigation rule
+[Script]
+BiliClean = type=http-response, pattern=^https://(?:app\.bilibili\.com(?::443)?/x/v2/(?:feed/index(?:/story(?:/cart)?)?|splash/(?:list|show|brand/list|event/list2))|api\.live\.bilibili\.com(?::443)?/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoByRoom))(?:\?|$), requires-body=true, binary-body-mode=false, max-size=3145728, timeout=5, script-path=SCRIPT_URL
+[MITM]
+hostname = app.bilibili.com, api.live.bilibili.com

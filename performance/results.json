@@ -1,0 +1,92 @@
+{
+  "runtime": "Actual V8 JavaScript execution; synthetic bodies; no iOS or network timing",
+  "baseline": {
+    "passed": 42,
+    "failures": []
+  },
+  "candidate": {
+    "passed": 42,
+    "failures": []
+  },
+  "extra": {
+    "passed": 13,
+    "failures": []
+  },
+  "performance": {
+    "clock": "Date.now (ms resolution)",
+    "rows": [
+      {
+        "sizeChars": 58876,
+        "ads": false,
+        "lossless": false,
+        "samples": 30,
+        "oldMedianMs": 3,
+        "oldP95Ms": 4,
+        "fastMedianMs": 0,
+        "fastP95Ms": 1,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      },
+      {
+        "sizeChars": 245437,
+        "ads": false,
+        "lossless": false,
+        "samples": 30,
+        "oldMedianMs": 14,
+        "oldP95Ms": 18,
+        "fastMedianMs": 1,
+        "fastP95Ms": 1,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      },
+      {
+        "sizeChars": 589385,
+        "ads": false,
+        "lossless": true,
+        "samples": 30,
+        "oldMedianMs": 32,
+        "oldP95Ms": 40,
+        "fastMedianMs": 1,
+        "fastP95Ms": 2,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      },
+      {
+        "sizeChars": 58894,
+        "ads": true,
+        "lossless": false,
+        "samples": 30,
+        "oldMedianMs": 5,
+        "oldP95Ms": 6,
+        "fastMedianMs": 1,
+        "fastP95Ms": 2,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      },
+      {
+        "sizeChars": 245509,
+        "ads": true,
+        "lossless": false,
+        "samples": 30,
+        "oldMedianMs": 19,
+        "oldP95Ms": 22,
+        "fastMedianMs": 5,
+        "fastP95Ms": 7,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      },
+      {
+        "sizeChars": 589553,
+        "ads": true,
+        "lossless": true,
+        "samples": 30,
+        "oldMedianMs": 43,
+        "oldP95Ms": 51,
+        "fastMedianMs": 33,
+        "fastP95Ms": 39,
+        "oldMismatches": 0,
+        "fastMismatches": 0
+      }
+    ]
+  }
+}

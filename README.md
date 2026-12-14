@@ -21,6 +21,10 @@
 
 使用总模块时停用独立 B 站和微信模块，避免重复改写；若原会员购规则真机有效且总模块无法替代，恢复原规则并避免同一接口的重复响应脚本。HTTPS 重写仅在规则模式使用。微信域名规则是分流规则，不是 HTTPS 重写模块；可逐条添加为 REJECT，尤其是 TLS 改写未命中时。不要封锁 qq.com、wxs.qq.com、weixin.qq.com 整域。不要对支付、登录、聊天协议进行解密或修改。
 
+## 微信独立模块 1.5 CSS Preview（2026-12-14）
+
+仅更新微信独立订阅；综合 1.8 隔离版及 B 站规则不变。针对素材消失后留白，增加明确广告节点的高度、边距、内边距、边框清零，以及带明确广告标记且无其他普通元素子节点的候选外层容器隐藏。保留混合正常内容及安全提示；不泛化隐藏空白段落。不改 CSP。新增 CSS 2048 字符，实际 V8 31/31、Chromium 21/21。原两篇微信文章不可访问，iOS WebKit/Nextin 效果未确认；候选外层类名尚未获新版真实 DOM 证实。CSS 不能识别任意父元素中的直接文本节点，也不能处理原生朋友圈或小程序界面。回退可使用微信 1.4 固定提交 14114b301a500e8a8471c92faf824c2dc34439cc。测试复现：node WeChat-ArticleLayout.test.js，再运行 python WeChat-ArticleLayout-15.browser-test.py。
+
 ## 微信 1.4（2026-12-14）
 
 - 微信留言区广告已于 2025 年上线（https://www.ithome.com/0/879/435.htm）。保留 1.3 的文末容器 CSS，新增历史公众号源码中明确的 #gdt_area 和 .js_ad_link[data-aid][data-pt]（参考 https://github.com/litaotao/codePractice 中 __other 的公众号 HTML 广告模板，历史证据非当前版本）。

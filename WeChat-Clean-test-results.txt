@@ -1,4 +1,4 @@
-V8 synthetic runtime with Node API shim, 2026-12-14; no iOS device test.
+WeChat 1.2; V8 synthetic execution with Node API shim; no iOS device test.
 PASS article cleanup and exact 64-bit ID
 PASS idempotence
 PASS query
@@ -17,7 +17,6 @@ PASS unchanged {"base_resp":{"ret":-1},"advertisement_num":1,"advertisement_info
 PASS unchanged {"ret":1,"advertisement_num":1,"advertisement_info":[1]}
 PASS unchanged {"code":1,"advertisement_num":1,"advertisement_info":[1]}
 PASS exclude https://mp.weixin.qq.com/s
-PASS exclude https://mp.weixin.qq.com/mp/getappmsgext
 PASS exclude https://mp.weixin.qq.com/mp/getappmsgadOther
 PASS exclude https://mp.weixin.qq.com.evil.test/mp/getappmsgad
 PASS exclude https://pay.weixin.qq.com/mp/getappmsgad
@@ -39,4 +38,15 @@ PASS media exclude mp.weixin.qq.com
 PASS media exclude pay.weixin.qq.com
 PASS media exclude api.mch.weixin.qq.com
 PASS media exclude wximg.wxs.qq.com.evil.test
-TOTAL 40 PASS
+PASS active ext script route
+PASS ext response preserves stats and token bytes
+PASS ext query
+PASS ext error preserved
+PASS ext no ad fields untouched
+PASS ext unrelated nested data retained
+PASS ext zero unchanged
+PASS ext nonjson unchanged
+PASS ext suffix excluded
+PASS native ad route remains distinct
+TOTAL 49 PASS
+Additional check: BiliClean rule byte-identical in combined module.

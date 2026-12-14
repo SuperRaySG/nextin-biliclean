@@ -59,6 +59,13 @@
 
 测试：`node WeChat-Clean.test.js`；本次 V8 Node API 模拟环境 40/40，记录见 WeChat-Clean-test-results.txt。此结果仅为合成输入及 URL 规则测试，不等于 Nextin 真机效果。
 
+## B站 2.2（2026-12-14）
+
+- 用户截图确认 iOS 9.23.0、竖屏创作推广及个人页促销。新增 /x/v2/account/mine 与 /x/v2/feed/index/relate/story，按明确字段处理，不封锁 cm.bilibili.com 或 grpc.biliapi.net。
+- 删除明确会员促销模块 vip_section、vip_section_v2、modular_vip_section；在已知服务列表内按精确名称隐藏八个非核心入口：在用小程序、看视频免流量、个性装扮、游戏中心、漫画、必火推广、工房、能量加油站。保留其他服务、未成年人守护、账户和支付信息。未知结构保留。
+- 相关推荐竖屏沿用已有广告识别，兼容 ad_info 中明确的广告徽标候选字段。未取得 iOS 9.23.0 实际响应，新增候选字段及服务布局仅为合成验证，不宣称红果广告已消失。参考 https://github.com/UserC23/bilibili-ads-loon 和 https://github.com/teaoea/shell/blob/main/plugins/Bilibili/README.md 。
+- V8 合成测试 154/154，微信规则不变。无真机测试，gRPC 暂未覆盖。
+
 ## B站 2.1（推广专项，2026-12-14）
 
 - 首页混合横幅仅删除 type=ad 或明确广告/会员购标识的子项；全广告横幅外壳才删除。普通横幅和正常直播保留。

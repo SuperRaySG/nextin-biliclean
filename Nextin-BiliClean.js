@@ -1,4 +1,4 @@
-/* Nextin BiliClean 2.0 - original ad-only JSON response handler.
+/* Nextin BiliClean 2.1 - original ad-only JSON response handler.
  * No external libraries, outbound requests, persistence or account changes.
  * References: historical Cuttlefish endpoint map; UserC23 iOS 9.16.x analysis.
  */
@@ -6,7 +6,7 @@
   'use strict';
   var output = {};
   function log(message) {
-    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 2.0] ' + message); } catch (_) {}
+    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 2.1] ' + message); } catch (_) {}
   }
   try {
     var raw = $response.body;
@@ -73,7 +73,11 @@
       return flag(x.is_ad) || flag(a.is_ad) || numeric(a.creative_id) > 0 ||
         adType(x.card_goto) || adType(x.goto) || adType(x.card_type) ||
         numeric(x.creative_id) > 0 || (obj(a.creative_content) && Object.keys(a.creative_content).length > 0) ||
-        [x.rcmd_reason, x.rcmd_reason_style, x.top_rcmd_reason, x.cover_badge, x.cover_badge_style, x.badge, x.badge_style].some(badge);
+        [x.rcmd_reason, x.rcmd_reason_style, x.top_rcmd_reason, x.cover_badge, x.cover_badge_style, x.badge, x.badge_style, x.goto_icon].some(badge);
+    }
+    // A banner can mix ordinary editorial entries with commercial entries.
+    function bannerAd(x) {
+      return obj(x) && (x.type === 'ad' || adCard(x) || mallCard(x));
     }
     if (!obj(root) || (root.code !== undefined && numeric(root.code) !== 0) || !obj(root.data)) return $done(output);
     var d = root.data, changed = false;
@@ -95,7 +99,24 @@
       }
     } else if (feed) {
       var before = Array.isArray(d.items) ? d.items.length : -1;
-      filter(d, 'items', function (x) { return adCard(x) || mallCard(x); });
+      var bannerRemoved = 0, cartRemoved = 0;
+      filter(d, 'items', function (x) {
+        if (adCard(x) || mallCard(x)) return true;
+        if (!obj(x)) return false;
+        if (Array.isArray(x.banner_item) && x.banner_item.length) {
+          var old = x.banner_item.length;
+          filter(x, 'banner_item', bannerAd);
+          bannerRemoved += old - x.banner_item.length;
+          // Only remove an empty wrapper when all originally present entries were ads.
+          if (old > 0 && x.banner_item.length === 0 &&
+              (x.card_goto === 'banner' || (typeof x.card_type === 'string' && /^banner(?:_|$)/.test(x.card_type)))) return true;
+        }
+        if (path === '/x/v2/feed/index/story' && Object.prototype.hasOwnProperty.call(x, 'story_cart_icon')) {
+          remove(x, 'story_cart_icon'); cartRemoved++;
+        }
+        return false;
+      });
+      log('promotion banners removed=' + bannerRemoved + ' story shopping icons removed=' + cartRemoved);
       log(path + ' items=' + before + ' removed=' + (before < 0 ? 0 : before - d.items.length));
     } else if (splash) {
       ['list', 'show', 'keep_ids'].forEach(function (k) { empty(d, k); });

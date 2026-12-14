@@ -13,6 +13,13 @@
 
 使用总模块时停用独立 B 站和微信模块，避免重复改写；若原会员购规则真机有效且总模块无法替代，恢复原规则并避免同一接口的重复响应脚本。HTTPS 重写仅在规则模式使用。微信域名规则是分流规则，不是 HTTPS 重写模块；可逐条添加为 REJECT，尤其是 TLS 改写未命中时。不要封锁 qq.com、wxs.qq.com、weixin.qq.com 整域。不要对支付、登录、聊天协议进行解密或修改。
 
+## 微信 1.4（2026-12-14）
+
+- 微信留言区广告已于 2025 年上线（https://www.ithome.com/0/879/435.htm）。保留 1.3 的文末容器 CSS，新增历史公众号源码中明确的 #gdt_area 和 .js_ad_link[data-aid][data-pt]（参考 https://github.com/litaotao/codePractice 中 __other 的公众号 HTML 广告模板，历史证据非当前版本）。
+- 实验性候选：#js_content #js_ad_area、#js_content mp-common-ad、#js_comment_ad_area、#js_cmt_ad_area。尚无真实新版页面源码证实这些名称；不把假设描述为已确认微信接口。不会按“广告”“推广”文字、通用评论类名或整个评论区隐藏。
+- 实际 Node 26/26、Chromium 合成 DOM 15/15；七类广告节点高度为零，八类正常元素保留。运行 node WeChat-ArticleLayout.test.js 后运行 python WeChat-ArticleLayout.browser-test.py（需要 Playwright 和 Chromium）。
+- 不修改 CSP、评论请求、正常推荐、原有广告接口、B站规则及 MITM 域名。iOS 真机、当前留言区广告选择器仍需验证；如果评论是原生视图而非文章 HTML，CSS 无法处理。
+
 ## 微信 1.3（2026-12-14）
 
 - 用户确认广告图片已消失，但文章底部空白容器仍在。新增独立 HTML 布局脚本：只匹配公众号文章 /s 与 /s/短链接；仅对包含正文标记的 HTML 响应插入一条 CSS，隐藏已知文末广告容器 #js_bottom_ad_area。保留 DOM 本身，不删除正文、正常推荐、评论或安全提示；不修改 CSP。

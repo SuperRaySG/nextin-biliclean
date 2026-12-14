@@ -13,7 +13,15 @@
 
 使用总模块时停用独立 B 站和微信模块，避免重复改写；若原会员购规则真机有效且总模块无法替代，恢复原规则并避免同一接口的重复响应脚本。HTTPS 重写仅在规则模式使用。微信域名规则是分流规则，不是 HTTPS 重写模块；可逐条添加为 REJECT，尤其是 TLS 改写未命中时。不要封锁 qq.com、wxs.qq.com、weixin.qq.com 整域。不要对支付、登录、聊天协议进行解密或修改。
 
-## 微信 1.1（2026-12-14）
+## 微信 1.2（2026-12-14）
+
+- 在既有原生广告拦截之外，新增 `/mp/getappmsgext` 的定点响应处理。仅在明确广告数量与列表字段同时存在、类型正确时清空广告；保留阅读、点赞、其他字段与原始数字精度。
+- 兼容公开接口示例中 base_resp 只含 wxtoken 而没有 ret 的情况。明确错误响应仍放行。
+- 保留原生 getappmsgad、cps_product_info 及素材规则；B站 Script 与 MITM 域名不变。微信独立模块 2 条 Rewrite、1 条 Script；总模块 2 条 Rewrite、2 条 Script。
+- 实际执行合成测试：TOTAL 49 PASS；使用 V8 Node API 模拟环境，非 Nextin 真机。原失败文章网页工具无法读取，尚不能确认真实广告响应结构及修复效果。
+- 接口参考：https://github.com/wnma3mz/wechat_articles_spider （公开 getappmsgext 响应结构）及 https://github.com/Thelongdarkorg/loon-plugins 。未拦截阅读、评论、正常推荐及安全接口。
+
+## 微信 1.1 历史说明（2026-12-14）
 
 - 针对用户反馈公众号文末广告仍出现，改为 Nextin 原生 URL reject-200，精确匹配 `/mp/getappmsgad` 和 `/mp/cps_product_info`，不依赖 JSON 格式或远程脚本下载。
 - Nextin 官方导入格式支持 reject-200，但未列出 reject-dict，因此未直接照搬社区 reject-dict。保留普通文章、阅读统计、相关内容和账号安全接口，不拦截整个公众号域名。

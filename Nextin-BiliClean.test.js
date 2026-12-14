@@ -15,7 +15,7 @@ const groups = {};
 function test(group,name,fn){let r=groups[group]??={pass:0,fail:0};try{fn();r.pass++;console.log('PASS',group,name);}catch(e){r.fail++; console.log('FAIL',group,name,e.message);}}
 const a={card_goto:'vertical_ad_av'}, n={card_goto:'vertical_av',id:2};
 for (const u of [feed,story,cart,splash,app+'/x/v2/splash/show',app+'/x/v2/splash/brand/list',app+'/x/v2/splash/event/list2',lf,lr,feed+'?foo=1',feed.replace('.com/','.com:443/')]) test('URL','match '+u,()=>assert(re.test(u)));
-for (const u of [feed+'/relate/story',feed+'/other',app+'/x/v2/account/myinfo',app+'/x/v2/splash/listOther','https://grpc.biliapi.net/bilibili.app.viewunite.v1.View/View','https://app.bilibili.com.evil.test/x/v2/feed/index','https://app.bilibili.com:444/x/v2/feed/index',app+'/x/v2/feed/index/story/cartExtra',app+'/x/v2/feed/index2']) test('URL','exclude '+u,()=>assert(!re.test(u)));
+for (const u of [feed+'/relate/story/extra',feed+'/other',app+'/x/v2/account/myinfo',app+'/x/v2/splash/listOther','https://grpc.biliapi.net/bilibili.app.viewunite.v1.View/View','https://app.bilibili.com.evil.test/x/v2/feed/index','https://app.bilibili.com:444/x/v2/feed/index',app+'/x/v2/feed/index/story/cartExtra',app+'/x/v2/feed/index2']) test('URL','exclude '+u,()=>assert(!re.test(u)));
 for (const [label,ad] of Object.entries({vertical:a,live:{card_goto:'vertical_ad_live'},picture:{card_goto:'vertical_ad_picture'},home:{card_goto:'ad_av'},nested:{ad_info:{is_ad:true}},flag:{is_ad:true},numeric:{is_ad:1},creative:{ad_info:{creative_id:'1200076899473178624'}},type:{card_type:'ad_web_s'}})) test('Ads',label,()=>assert.deepEqual(items([n,ad]),[n]));
 test('Ads','all advertisements',()=>assert.deepEqual(items([a,a]),[]));
 test('Ads','home feed',()=>assert.deepEqual(items([n,{goto:'ad_av'}],feed),[n]));
@@ -29,7 +29,7 @@ test('Regression','large ID exact',()=>{let raw='{"code":0,"data":{"items":[{"id
 test('Regression','marker collision',()=>{let raw=wrap({items:[a,{title:'__NX_BILI_NUM_0',id:3}]});assert.deepEqual(JSON.parse(run(story,raw)).data.items,[{title:'__NX_BILI_NUM_0',id:3}]);});
 test('Regression','escaped marker collision',()=>{let raw='{"code":0,"data":{"items":[{"title":"\\u005f_NX_BILI_NUM_0","id":4},{"card_goto":"ad_av"}]}}';assert.deepEqual(JSON.parse(run(feed,raw)).data.items,[{title:'__NX_BILI_NUM_0',id:4}]);});
 for (const raw of ['{broken','<html>','',wrap({items:[n]}),'{"code":-101,"data":{"items":[{"is_ad":true}]}}','{"code":0,"data":null}']) test('Regression','passthrough '+raw.slice(0,40),()=>assert.equal(run(feed,raw),raw));
-for (const u of [app+'/x/v2/account/myinfo',app+'/x/v2/feed/index/relate/story','https://app.bilibili.com.evil.test/x/v2/feed/index']) test('Regression','untargeted '+u,()=>{let raw=wrap({items:[a]});assert.equal(run(u,raw),raw);});
+for (const u of [app+'/x/v2/account/myinfo',app+'/x/v2/feed/index/relate/story/extra','https://app.bilibili.com.evil.test/x/v2/feed/index']) test('Regression','untargeted '+u,()=>{let raw=wrap({items:[a]});assert.equal(run(u,raw),raw);});
 test('Regression','nonad cart',()=>{let raw=wrap({anchor:{id:1},other:2});assert.equal(run(cart,raw),raw);});
 test('Regression','large payload guard',()=>{let raw=wrap({items:[a],padding:'x'.repeat(3145728)});assert.equal(run(feed,raw),raw);});
 test('Regression','safety fields retained',()=>{let input={items:[a,n],teenagers_mode:1,content_filter:{enabled:true},account:{id:9}};assert.deepEqual(JSON.parse(run(story,wrap(input))).data,{...input,items:[n]});});
@@ -65,5 +65,27 @@ test('V21Safe','normal live banner survives',()=>assert.deepEqual(items([{card_g
 test('V21Safe','home shopping icon outside story untouched',()=>{const raw=wrap({items:[{...n,story_cart_icon:{id:1}}]});assert.equal(run(feed,raw),raw);});
 test('V21Safe','nested 64-bit identifier exact',()=>{const raw='{"code":0,"data":{"items":[{"card_goto":"banner","banner_item":[{"type":"normal","id":9223372036854775807},{"type":"ad"}]}]}}';const out=run(feed,raw);assert(out.includes('9223372036854775807'));assert(!out.includes('"type":"ad"'));});
 test('V21Safe','story safety fields preserved',()=>{const d={items:[{...n,story_cart_icon:{id:1},teenagers_mode:1}],content_filter:{enabled:true}};assert.deepEqual(JSON.parse(run(story,wrap(d))).data,{...d,items:[{...n,teenagers_mode:1}]});});
+
+
+const mine=app+'/x/v2/account/mine', relate=feed+'/relate/story';
+for(const u of [mine,relate,mine.replace('bilibili.com','biliapi.net'),relate.replace('bilibili.com','biliapi.net')])test('V22URL',u,()=>assert(re.test(u)));
+for(const u of [mine+'/extra',mine+'/ipad',app+'/x/v2/account/myinfo',relate+'/extra'])test('V22URL','exclude '+u,()=>assert(!re.test(u)));
+test('V22Story','related story ad removal',()=>assert.deepEqual(items([n,a],relate),[n]));
+test('V22Story','related story shopping icon',()=>assert.deepEqual(items([{...n,story_cart_icon:{id:1}}],relate),[n]));
+test('V22Story','nested explicit ad label',()=>assert.deepEqual(items([n,{card_goto:'vertical_av',ad_info:{ad_mark:'创作推广'}}]),[n]));
+test('V22Story','normal nested ad metadata retained',()=>{const x={...n,ad_info:{is_ad_loc:true,label:'推荐'}};assert.deepEqual(items([a,x]),[x]);});
+test('V22Story','ordinary discussion retained',()=>assert.deepEqual(items([a,{...n,title:'红果短剧讨论'}],relate),[{...n,title:'红果短剧讨论'}]));
+const hidden=['在用小程序','看视频免流量','个性装扮','游戏中心','漫画','必火推广','工房','能量加油站'];
+const keep=['我的课程','我的钱包','会员购订单','我的直播','创作中心','社区中心','哔哩哔哩公益','充电','联系客服','听视频','未成年人守护','青少年模式','设置','历史记录','收藏','未知服务'];
+const mk=names=>names.map(title=>({title,uri:'bilibili://example'}));
+const profile={vip:{status:1,due_date:123},vip_section:{title:'198元买1年送1年'},vip_section_v2:{title:'开通会员'},modular_vip_section:{title:'续订会员'},sections_v2:[{title:'我的服务',items:mk([...hidden,...keep])},{title:'更多服务',items:mk(['联系客服','未成年人守护'])}],teenagers_mode:1,content_filter:{enabled:true}};
+test('V22Mine','all screenshot clutter and vip promotions',()=>{const out=JSON.parse(run(mine,wrap(profile))).data;const expected={vip:profile.vip,sections_v2:[{title:'我的服务',items:mk(keep)},profile.sections_v2[1]],teenagers_mode:1,content_filter:{enabled:true}};assert.deepEqual(out,expected);});
+for(const title of hidden)test('V22Mine','hide '+title,()=>assert.deepEqual(JSON.parse(run(mine,wrap({items:[{title},{title:'未成年人守护'}]}))).data.items,[{title:'未成年人守护'}]));
+for(const title of keep)test('V22Safe','retain '+title,()=>{const raw=wrap({items:[{title}]});assert.equal(run(mine,raw),raw);});
+test('V22Mine','known nested layout',()=>assert.deepEqual(JSON.parse(run(mine,wrap({layout:{sections:[{items:[{name:'游戏中心'},{name:'青少年模式'}]}],vip_section:{title:'ad'}},vip:{status:1}}))).data,{layout:{sections:[{items:[{name:'青少年模式'}]}]},vip:{status:1}}));
+test('V22Safe','unrelated nested info retained',()=>{const raw=wrap({unknown:{vip_section:{title:'unknown'},items:[{title:'漫画'}]}});assert.equal(run(mine,raw),raw);});
+test('V22Safe','error unchanged',()=>{const raw=JSON.stringify({code:-101,data:profile});assert.equal(run(mine,raw),raw);});
+test('V22Safe','idempotence mine',()=>{const raw=run(mine,wrap(profile));assert.equal(run(mine,raw),raw);});
+test('V22Safe','profile does not change myinfo',()=>{const raw=wrap(profile);assert.equal(run(app+'/x/v2/account/myinfo',raw),raw);});
 
 console.log('SUMMARY',JSON.stringify(groups));if(Object.values(groups).some(x=>x.fail))process.exitCode=1;

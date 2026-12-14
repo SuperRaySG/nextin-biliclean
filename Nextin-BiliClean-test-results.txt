@@ -1,4 +1,5 @@
-V2.0: synthetic tests executed in V8 with Node API compatibility shim (not Nextin device)
+BiliClean 2.1; executed in V8 with Node API compatibility shim; synthetic data only.
+Baseline 97/97; patched 111/111; deployed module re-test 111/111.
 PASS URL match https://app.bilibili.com/x/v2/feed/index
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story/cart
@@ -96,4 +97,19 @@ PASS V2Cart dedicated ad anchor
 PASS V2Cart unrecognized anchor retained
 PASS V2Live nested ad flag
 PASS V2Alias alternate host
-SUMMARY {"URL":{"pass":20,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":24,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0},"V2URL":{"pass":8,"fail":0},"V2Nav":{"pass":3,"fail":0},"V2Mall":{"pass":5,"fail":0},"V2Safe":{"pass":5,"fail":0},"V2Cart":{"pass":2,"fail":0},"V2Live":{"pass":1,"fail":0},"V2Alias":{"pass":1,"fail":0}}
+PASS V21Promotion mixed home banner
+PASS V21Promotion all-ad banner wrapper
+PASS V21Promotion nested banner ad flag
+PASS V21Promotion story commercial icon
+PASS V21Promotion goto_icon commercial badge
+PASS V21Promotion story icon alternate host
+PASS V21Safe ordinary goto icon
+PASS V21Safe ordinary banner and title
+PASS V21Safe empty banner unchanged
+PASS V21Safe unknown wrapper retains main item
+PASS V21Safe normal live banner survives
+PASS V21Safe home shopping icon outside story untouched
+PASS V21Safe nested 64-bit identifier exact
+PASS V21Safe story safety fields preserved
+SUMMARY {"URL":{"pass":20,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":24,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0},"V2URL":{"pass":8,"fail":0},"V2Nav":{"pass":3,"fail":0},"V2Mall":{"pass":5,"fail":0},"V2Safe":{"pass":5,"fail":0},"V2Cart":{"pass":2,"fail":0},"V2Live":{"pass":1,"fail":0},"V2Alias":{"pass":1,"fail":0},"V21Promotion":{"pass":6,"fail":0},"V21Safe":{"pass":8,"fail":0}}
+WeChat rules byte-identical except combined module title/description. No iOS test.

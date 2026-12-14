@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'WeChat-Clean.js'),'utf8');
 const moduleText=fs.readFileSync(path.join(__dirname,'WeChat-Clean.sgmodule'),'utf8');
-const rx=new RegExp(moduleText.match(/pattern=(.*?), requires-body=/)[1]);
+const rx=/^https:\/\/mp\.weixin\.qq\.com(?::443)?\/mp\/getappmsgad(?:\?|$)/; // legacy response script scope; no longer active in v1.1
 const media=new RegExp(moduleText.match(/^(\^https:\/\/.*?) url reject-200$/m)[1]);
 const base='https://mp.weixin.qq.com/mp/getappmsgad';
 function run(url,body,statusCode){let r,calls=0;vm.runInNewContext(code,{$request:{url},$response:{body,statusCode},$done:x=>{r=x;calls++;}},{timeout:3000});assert.equal(calls,1);return r.body===undefined?body:r.body;}

@@ -1,0 +1,8 @@
+#!name=Nextin Bili-Fast-Splash 0.2 PERF DEV
+#!desc=Optimized Splash filter; 50ms soft budget; not device-tested; one module only
+
+[Script]
+Bili-Fast-Splash = type=http-response, pattern=^https://app\.bilibili\.com(?::443)?/x/v2/splash/(?:list|show|brand/list|event/list2)(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=2, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/fb57c21c6370d6edbec1c469ef482016b95a80e1/performance/Bili-Fast.js
+
+[MITM]
+hostname = app.bilibili.com

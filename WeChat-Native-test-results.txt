@@ -1,0 +1,69 @@
+2026-12-14; V8 compatibility shim, synthetic URL tests; no iOS device or actual article response.
+PASS WeChat blocks https://mp.weixin.qq.com/mp/getappmsgad
+PASS WeChat blocks https://mp.weixin.qq.com:443/mp/getappmsgad
+PASS WeChat blocks https://mp.weixin.qq.com/mp/getappmsgad?a=1
+PASS WeChat blocks https://mp.weixin.qq.com:443/mp/getappmsgad?a=1
+PASS WeChat blocks https://mp.weixin.qq.com/mp/cps_product_info
+PASS WeChat blocks https://mp.weixin.qq.com:443/mp/cps_product_info
+PASS WeChat blocks https://mp.weixin.qq.com/mp/cps_product_info?a=1
+PASS WeChat blocks https://mp.weixin.qq.com:443/mp/cps_product_info?a=1
+PASS WeChat leaves /s/vm0Y2wqfucHd29QxAs0idg
+PASS WeChat leaves /s?__biz=example
+PASS WeChat leaves /mp/getappmsgext
+PASS WeChat leaves /mp/getappmsgadOther
+PASS WeChat leaves /mp/getappmsgad/other
+PASS WeChat leaves /mp/relatedarticle
+PASS WeChat leaves /mp/masonryfeed
+PASS WeChat leaves /mp/relatedsearchword
+PASS WeChat leaves /mp/jsmonitor
+PASS WeChat leaves /mp/profile_ext
+PASS WeChat leaves /mp/verify
+PASS WeChat leaves /mp/appmsgreport
+PASS WeChat excludes https://mp.weixin.qq.com.evil.test
+PASS WeChat excludes https://pay.weixin.qq.com
+PASS WeChat excludes https://api.mch.weixin.qq.com
+PASS WeChat excludes https://mp.weixin.qq.com:444
+PASS WeChat existing media wxsmw.wxs.qq.com
+PASS WeChat existing media wximg.wxs.qq.com
+PASS WeChat existing media wxsnsdy.wxs.qq.com
+PASS WeChat existing media wxsnsdythumb.wxs.qq.com
+PASS WeChat existing media wxsmsdy.video.qq.com
+PASS WeChat native rewrite count
+PASS WeChat no overlapping WeChat response script
+PASS WeChat includes exact MITM host
+PASS Combined blocks https://mp.weixin.qq.com/mp/getappmsgad
+PASS Combined blocks https://mp.weixin.qq.com:443/mp/getappmsgad
+PASS Combined blocks https://mp.weixin.qq.com/mp/getappmsgad?a=1
+PASS Combined blocks https://mp.weixin.qq.com:443/mp/getappmsgad?a=1
+PASS Combined blocks https://mp.weixin.qq.com/mp/cps_product_info
+PASS Combined blocks https://mp.weixin.qq.com:443/mp/cps_product_info
+PASS Combined blocks https://mp.weixin.qq.com/mp/cps_product_info?a=1
+PASS Combined blocks https://mp.weixin.qq.com:443/mp/cps_product_info?a=1
+PASS Combined leaves /s/vm0Y2wqfucHd29QxAs0idg
+PASS Combined leaves /s?__biz=example
+PASS Combined leaves /mp/getappmsgext
+PASS Combined leaves /mp/getappmsgadOther
+PASS Combined leaves /mp/getappmsgad/other
+PASS Combined leaves /mp/relatedarticle
+PASS Combined leaves /mp/masonryfeed
+PASS Combined leaves /mp/relatedsearchword
+PASS Combined leaves /mp/jsmonitor
+PASS Combined leaves /mp/profile_ext
+PASS Combined leaves /mp/verify
+PASS Combined leaves /mp/appmsgreport
+PASS Combined excludes https://mp.weixin.qq.com.evil.test
+PASS Combined excludes https://pay.weixin.qq.com
+PASS Combined excludes https://api.mch.weixin.qq.com
+PASS Combined excludes https://mp.weixin.qq.com:444
+PASS Combined existing media wxsmw.wxs.qq.com
+PASS Combined existing media wximg.wxs.qq.com
+PASS Combined existing media wxsnsdy.wxs.qq.com
+PASS Combined existing media wxsnsdythumb.wxs.qq.com
+PASS Combined existing media wxsmsdy.video.qq.com
+PASS Combined native rewrite count
+PASS Combined no overlapping WeChat response script
+PASS Combined includes exact MITM host
+PASS Bili script unchanged in combined
+PASS standalone no empty script section
+TOTAL 66 PASS
+Legacy script regression (not active): TOTAL 40 PASS

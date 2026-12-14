@@ -1,0 +1,8 @@
+#!name=Nextin Bili-Latency-Body 0.2 PERF DEV
+#!desc=Pass-through Body probe, no response change; not device-tested; one module only
+
+[Script]
+Bili-Latency-Body = type=http-response, pattern=^https://app\.bilibili\.com(?::443)?/x/v2/feed/index(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=2, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/f26f22a52914163b66d03560670433c8b11646de/performance/Bili-Latency-Probe.js
+
+[MITM]
+hostname = app.bilibili.com

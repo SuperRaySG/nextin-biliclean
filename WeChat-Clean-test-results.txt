@@ -1,0 +1,42 @@
+V8 synthetic runtime with Node API shim, 2026-12-14; no iOS device test.
+PASS article cleanup and exact 64-bit ID
+PASS idempotence
+PASS query
+PASS port
+PASS escaped key
+PASS reverse ordering
+PASS unchanged {broken
+PASS unchanged []
+PASS unchanged null
+PASS unchanged {"advertisement_num":1}
+PASS unchanged {"advertisement_num":1,"advertisement_info":{}}
+PASS unchanged {"advertisement_num":"1","advertisement_info":[1]}
+PASS unchanged {"advertisement_num":-1,"advertisement_info":[1]}
+PASS unchanged {"advertisement_num":1,"advertisement_num":2,"advertisement_info":[1]}
+PASS unchanged {"base_resp":{"ret":-1},"advertisement_num":1,"advertisement_info":[1]}
+PASS unchanged {"ret":1,"advertisement_num":1,"advertisement_info":[1]}
+PASS unchanged {"code":1,"advertisement_num":1,"advertisement_info":[1]}
+PASS exclude https://mp.weixin.qq.com/s
+PASS exclude https://mp.weixin.qq.com/mp/getappmsgext
+PASS exclude https://mp.weixin.qq.com/mp/getappmsgadOther
+PASS exclude https://mp.weixin.qq.com.evil.test/mp/getappmsgad
+PASS exclude https://pay.weixin.qq.com/mp/getappmsgad
+PASS exclude https://api.mch.weixin.qq.com/mp/getappmsgad
+PASS status 302
+PASS status 401
+PASS status 500
+PASS status 200
+PASS media wxsmw.wxs.qq.com
+PASS media wximg.wxs.qq.com
+PASS media wxsnsdy.wxs.qq.com
+PASS media wxsnsdythumb.wxs.qq.com
+PASS media wxsmsdy.video.qq.com
+PASS media exclude wxs.qq.com
+PASS media exclude wxa.wxs.qq.com
+PASS media exclude mmbiz.qpic.cn
+PASS media exclude wx.qlogo.cn
+PASS media exclude mp.weixin.qq.com
+PASS media exclude pay.weixin.qq.com
+PASS media exclude api.mch.weixin.qq.com
+PASS media exclude wximg.wxs.qq.com.evil.test
+TOTAL 40 PASS

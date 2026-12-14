@@ -1,18 +1,18 @@
-/* Personal Nextin WeChat 1.0 — original, targeted article-ad filtering.
- * Schema reference: Belcheck-QX-AdBlock (advertisement_num / advertisement_info).
+/* Personal Nextin WeChat 1.2 — original, targeted article-ad filtering.
+ * Schema references: Belcheck-QX-AdBlock; wechat_articles_spider public endpoint documentation.
  * No network requests, no logs, no persistence; retain unrelated bytes.
  */
 (function () {
   var result = {};
   try {
     var u = $request.url, body = $response.body, status = $response.statusCode;
-    if (typeof u !== 'string' || !/^https:\/\/mp\.weixin\.qq\.com(?::443)?\/mp\/getappmsgad(?:\?[^#]*)?$/i.test(u) ||
+    if (typeof u !== 'string' || !/^https:\/\/mp\.weixin\.qq\.com(?::443)?\/mp\/(?:getappmsgad|getappmsgext)(?:\?[^#]*)?$/i.test(u) ||
         typeof body !== 'string' || body.length > 2097152 ||
         (status !== undefined && (typeof status !== 'number' || !(status >= 200 && status < 300)))) return $done(result);
     var root = JSON.parse(body), own = function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
     var object = function(o){return o !== null && typeof o === 'object' && !Array.isArray(o);};
     if (!object(root) || (own(root,'ret') && root.ret !== 0) ||
-        (own(root,'base_resp') && (!object(root.base_resp) || root.base_resp.ret !== 0)) ||
+        (own(root,'base_resp') && (!object(root.base_resp) || (own(root.base_resp,'ret') && root.base_resp.ret !== 0))) ||
         (own(root,'code') && root.code !== 0) ||
         !own(root,'advertisement_num') || !own(root,'advertisement_info') ||
         !Number.isSafeInteger(root.advertisement_num) || root.advertisement_num < 0 ||

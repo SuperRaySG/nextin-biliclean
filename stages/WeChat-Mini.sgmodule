@@ -1,0 +1,8 @@
+#!name=Nextin WeChat-Mini 1.4 Split
+#!desc=Existing five exact media hosts; not all mini-program ads
+
+[URL Rewrite]
+^https://(?:wxsmw\.wxs\.qq\.com|wximg\.wxs\.qq\.com|wxsnsdy\.wxs\.qq\.com|wxsnsdythumb\.wxs\.qq\.com|wxsmsdy\.video\.qq\.com)(?::443)?(?:/|\?|$) url reject-200
+
+[MITM]
+hostname = wxsmw.wxs.qq.com, wximg.wxs.qq.com, wxsnsdy.wxs.qq.com, wxsnsdythumb.wxs.qq.com, wxsmsdy.video.qq.com

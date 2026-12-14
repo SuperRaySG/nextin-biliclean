@@ -1,0 +1,10 @@
+{
+  "configurationReadback": {
+    "passed": 170,
+    "failures": []
+  },
+  "stableBlob": "fe69e31a43d2c00482794e0c0ec3445d0cffd9a3",
+  "probeSyntheticChecks": 5,
+  "device": "NOT TESTED",
+  "release": "BLOCKED until device latency acceptance"
+}

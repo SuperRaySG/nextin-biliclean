@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-14",
+  "runtime": "V8 JavaScript; actual pinned GitHub content readback",
+  "script": {
+    "passed": 42,
+    "failures": []
+  },
+  "configuration": {
+    "passed": 153,
+    "failures": []
+  },
+  "stableBlob": "fe69e31a43d2c00482794e0c0ec3445d0cffd9a3",
+  "device": "NOT TESTED",
+  "release": "BLOCKED until iOS baseline and per-module acceptance"
+}

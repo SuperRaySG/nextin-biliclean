@@ -1,5 +1,5 @@
-#!name=Personal Nextin Clean 1.3
-#!desc=Bilibili 2.0 + WeChat 1.3; bottom ad layout cleanup
+#!name=Personal Nextin Clean 1.4
+#!desc=Bilibili 2.0 + WeChat 1.4; article and experimental comment ad CSS
 
 [URL Rewrite]
 ^https://(?:wxsmw\.wxs\.qq\.com|wximg\.wxs\.qq\.com|wxsnsdy\.wxs\.qq\.com|wxsnsdythumb\.wxs\.qq\.com|wxsmsdy\.video\.qq\.com)(?::443)?(?:/|\?|$) url reject-200
@@ -10,7 +10,7 @@ BiliClean = type=http-response, pattern=^https://(?:(?:app\.bilibili\.com|app\.b
 
 WeChatArticleExt = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/mp/getappmsgext(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b725621618004b2967b5b1325a13acdd29235cb4/WeChat-Clean.js
 
-WeChatArticleLayout = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/s(?:/[A-Za-z0-9_-]+)?(?:\?|$), requires-body=true, binary-body-mode=false, max-size=8388608, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/e90c10d9134cf22fb107170a918318bbccbe9351/WeChat-ArticleLayout.js
+WeChatArticleLayout = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/s(?:/[A-Za-z0-9_-]+)?(?:\?|$), requires-body=true, binary-body-mode=false, max-size=8388608, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/5dd3f0d150acc166fc998cf7d8a2d866857ccc0a/WeChat-ArticleLayout.js
 
 [MITM]
 hostname = app.bilibili.com, app.biliapi.net, api.live.bilibili.com, mp.weixin.qq.com, wxsmw.wxs.qq.com, wximg.wxs.qq.com, wxsnsdy.wxs.qq.com, wxsnsdythumb.wxs.qq.com, wxsmsdy.video.qq.com

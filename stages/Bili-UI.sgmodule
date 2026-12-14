@@ -1,0 +1,8 @@
+#!name=Nextin Bili-UI 0.1 DEV
+#!desc=Member-shop navigation only; not validated on iOS; use one module only
+
+[Script]
+Bili-UI = type=http-response, pattern=^https://(?:app\.bilibili\.com|app\.biliapi\.net)(?::443)?/x/resource/show/tab(?:/v2)?(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/25dc93d495234d22a70bb1c8a918a738c3ad5107/stages/Bili-Stage.js
+
+[MITM]
+hostname = app.bilibili.com, app.biliapi.net

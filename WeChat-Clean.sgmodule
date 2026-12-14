@@ -1,5 +1,5 @@
-#!name=Nextin WeChat Clean 1.2
-#!desc=Native article-ad reject plus targeted getappmsgext response cleanup
+#!name=Nextin WeChat Clean 1.3
+#!desc=Native ad reject, getappmsgext cleanup and bottom ad layout
 
 [URL Rewrite]
 ^https://(?:wxsmw\.wxs\.qq\.com|wximg\.wxs\.qq\.com|wxsnsdy\.wxs\.qq\.com|wxsnsdythumb\.wxs\.qq\.com|wxsmsdy\.video\.qq\.com)(?::443)?(?:/|\?|$) url reject-200
@@ -7,6 +7,8 @@
 
 [Script]
 WeChatArticleExt = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/mp/getappmsgext(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b725621618004b2967b5b1325a13acdd29235cb4/WeChat-Clean.js
+
+WeChatArticleLayout = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/s(?:/[A-Za-z0-9_-]+)?(?:\?|$), requires-body=true, binary-body-mode=false, max-size=8388608, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/e90c10d9134cf22fb107170a918318bbccbe9351/WeChat-ArticleLayout.js
 
 [MITM]
 hostname = mp.weixin.qq.com, wxsmw.wxs.qq.com, wximg.wxs.qq.com, wxsnsdy.wxs.qq.com, wxsnsdythumb.wxs.qq.com, wxsmsdy.video.qq.com

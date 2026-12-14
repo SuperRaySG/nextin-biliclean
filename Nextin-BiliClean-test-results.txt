@@ -1,5 +1,5 @@
-BiliClean 2.2; synthetic V8 tests with Node API shim, not iOS device tests.
-Baseline 111 PASS; candidate and release 154 PASS.
+Recovery 1.7: actual V8 synthetic execution with Node API compatibility shim.
+111 original 2.1 tests passed. 9 unrelated routes checked for no match and no body modification; 4 splash routes matched. WeChat module lines unchanged. No live iOS playback test; rollback is mitigation, root cause unconfirmed.
 PASS URL match https://app.bilibili.com/x/v2/feed/index
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story
 PASS URL match https://app.bilibili.com/x/v2/feed/index/story/cart
@@ -11,7 +11,7 @@ PASS URL match https://api.live.bilibili.com/xlive/app-interface/v2/index/feed
 PASS URL match https://api.live.bilibili.com/xlive/app-room/v1/index/getInfoByRoom
 PASS URL match https://app.bilibili.com/x/v2/feed/index?foo=1
 PASS URL match https://app.bilibili.com:443/x/v2/feed/index
-PASS URL exclude https://app.bilibili.com/x/v2/feed/index/relate/story/extra
+PASS URL exclude https://app.bilibili.com/x/v2/feed/index/relate/story
 PASS URL exclude https://app.bilibili.com/x/v2/feed/index/other
 PASS URL exclude https://app.bilibili.com/x/v2/account/myinfo
 PASS URL exclude https://app.bilibili.com/x/v2/splash/listOther
@@ -56,7 +56,7 @@ PASS Regression passthrough {"code":0,"data":{"items":[{"card_goto":
 PASS Regression passthrough {"code":-101,"data":{"items":[{"is_ad":t
 PASS Regression passthrough {"code":0,"data":null}
 PASS Regression untargeted https://app.bilibili.com/x/v2/account/myinfo
-PASS Regression untargeted https://app.bilibili.com/x/v2/feed/index/relate/story/extra
+PASS Regression untargeted https://app.bilibili.com/x/v2/feed/index/relate/story
 PASS Regression untargeted https://app.bilibili.com.evil.test/x/v2/feed/index
 PASS Regression nonad cart
 PASS Regression large payload guard
@@ -111,47 +111,4 @@ PASS V21Safe normal live banner survives
 PASS V21Safe home shopping icon outside story untouched
 PASS V21Safe nested 64-bit identifier exact
 PASS V21Safe story safety fields preserved
-PASS V22URL https://app.bilibili.com/x/v2/account/mine
-PASS V22URL https://app.bilibili.com/x/v2/feed/index/relate/story
-PASS V22URL https://app.biliapi.net/x/v2/account/mine
-PASS V22URL https://app.biliapi.net/x/v2/feed/index/relate/story
-PASS V22URL exclude https://app.bilibili.com/x/v2/account/mine/extra
-PASS V22URL exclude https://app.bilibili.com/x/v2/account/mine/ipad
-PASS V22URL exclude https://app.bilibili.com/x/v2/account/myinfo
-PASS V22URL exclude https://app.bilibili.com/x/v2/feed/index/relate/story/extra
-PASS V22Story related story ad removal
-PASS V22Story related story shopping icon
-PASS V22Story nested explicit ad label
-PASS V22Story normal nested ad metadata retained
-PASS V22Story ordinary discussion retained
-PASS V22Mine all screenshot clutter and vip promotions
-PASS V22Mine hide 在用小程序
-PASS V22Mine hide 看视频免流量
-PASS V22Mine hide 个性装扮
-PASS V22Mine hide 游戏中心
-PASS V22Mine hide 漫画
-PASS V22Mine hide 必火推广
-PASS V22Mine hide 工房
-PASS V22Mine hide 能量加油站
-PASS V22Safe retain 我的课程
-PASS V22Safe retain 我的钱包
-PASS V22Safe retain 会员购订单
-PASS V22Safe retain 我的直播
-PASS V22Safe retain 创作中心
-PASS V22Safe retain 社区中心
-PASS V22Safe retain 哔哩哔哩公益
-PASS V22Safe retain 充电
-PASS V22Safe retain 联系客服
-PASS V22Safe retain 听视频
-PASS V22Safe retain 未成年人守护
-PASS V22Safe retain 青少年模式
-PASS V22Safe retain 设置
-PASS V22Safe retain 历史记录
-PASS V22Safe retain 收藏
-PASS V22Safe retain 未知服务
-PASS V22Mine known nested layout
-PASS V22Safe unrelated nested info retained
-PASS V22Safe error unchanged
-PASS V22Safe idempotence mine
-PASS V22Safe profile does not change myinfo
-SUMMARY {"URL":{"pass":20,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":24,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0},"V2URL":{"pass":8,"fail":0},"V2Nav":{"pass":3,"fail":0},"V2Mall":{"pass":5,"fail":0},"V2Safe":{"pass":5,"fail":0},"V2Cart":{"pass":2,"fail":0},"V2Live":{"pass":1,"fail":0},"V2Alias":{"pass":1,"fail":0},"V21Promotion":{"pass":6,"fail":0},"V21Safe":{"pass":8,"fail":0},"V22URL":{"pass":8,"fail":0},"V22Story":{"pass":5,"fail":0},"V22Mine":{"pass":10,"fail":0},"V22Safe":{"pass":20,"fail":0}}
+SUMMARY {"URL":{"pass":20,"fail":0},"Ads":{"pass":18,"fail":0},"Regression":{"pass":24,"fail":0},"NewAds":{"pass":5,"fail":0},"NewRegression":{"pass":5,"fail":0},"V2URL":{"pass":8,"fail":0},"V2Nav":{"pass":3,"fail":0},"V2Mall":{"pass":5,"fail":0},"V2Safe":{"pass":5,"fail":0},"V2Cart":{"pass":2,"fail":0},"V2Live":{"pass":1,"fail":0},"V2Alias":{"pass":1,"fail":0},"V21Promotion":{"pass":6,"fail":0},"V21Safe":{"pass":8,"fail":0}}

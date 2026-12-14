@@ -59,6 +59,14 @@
 
 测试：`node WeChat-Clean.test.js`；本次 V8 Node API 模拟环境 40/40，记录见 WeChat-Clean-test-results.txt。此结果仅为合成输入及 URL 规则测试，不等于 Nextin 真机效果。
 
+## B站 2.1（推广专项，2026-12-14）
+
+- 首页混合横幅仅删除 type=ad 或明确广告/会员购标识的子项；全广告横幅外壳才删除。普通横幅和正常直播保留。
+- Story 仅删除明确商业购物挂件 story_cart_icon，不删除图片、课程、游戏信息；补充 goto_icon 明确推广徽标识别。原会员购和广告标识保持。
+- 依据： https://github.com/UserC23/bilibili-ads-loon 、https://github.com/teaoea/shell/blob/main/plugins/Bilibili/README.md 、https://github.com/xrr2016/bilibili-API-collect-backup/blob/master/docs/video/recommend.md 、https://github.com/fmz200/wool_scripts （公开 Story 购物挂件规则）。独立实现，未引入第三方脚本或安全限制修改。
+- V8 合成测试：旧版 97/97，新版及发布配置 111/111。运行 node Nextin-BiliClean.test.js 复现。微信规则保持不变。
+- 当前无真机数据；小火箭和红果是否使用这些字段尚未确认。SearchAll、View 等 gRPC 推广和视频内嵌推广未覆盖。只记录固定接口路径及数量，不记录账号、查询参数或正文。
+
 ## B站历史版本说明（保留）
 
 # Nextin BiliClean V2.0

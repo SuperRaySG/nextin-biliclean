@@ -1,3 +1,24 @@
+WeChat ArticleLayout 1.4, 2026-12-14
+Actual local Node.js 22: TOTAL 26 PASS.
+Actual local Chromium (Playwright): 15/15 checks passed.
+PASS hidden/zero height #js_bottom_ad_area
+PASS hidden/zero height #gdt_area
+PASS hidden/zero height #ad_link
+PASS hidden/zero height #js_content #js_ad_area
+PASS hidden/zero height #js_content mp-common-ad
+PASS hidden/zero height #js_comment_ad_area
+PASS hidden/zero height #js_cmt_ad_area
+PASS preserved #js_content
+PASS preserved #normal_image
+PASS preserved #comments
+PASS preserved #normal_comment
+PASS preserved #normal_similar
+PASS preserved #normal_link
+PASS preserved #js_bottom_ad_area_extra
+PASS preserved #safety_notice
+All DOM fixtures are synthetic. Historical source evidence: #js_bottom_ad_area, #gdt_area, .js_ad_link with data-aid and data-pt. Four selectors (#js_content #js_ad_area, #js_content mp-common-ad, #js_comment_ad_area, #js_cmt_ad_area) are hypotheses, not captured real current WeChat markup. Live article / native comment UI and CSP compatibility remain unverified. Run node WeChat-ArticleLayout.test.js then python WeChat-ArticleLayout.browser-test.py with Playwright and /usr/bin/chromium.
+
+Previous report:
 WeChat ArticleLayout 1.3, 2026-12-14
 Actual local Node.js v22 test: 26/26 PASS (WeChat-ArticleLayout.test.js).
 Actual local headless Chromium via Playwright synthetic DOM test:

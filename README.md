@@ -13,7 +13,14 @@
 
 使用总模块时停用独立 B 站和微信模块，避免重复改写；若原会员购规则真机有效且总模块无法替代，恢复原规则并避免同一接口的重复响应脚本。HTTPS 重写仅在规则模式使用。微信域名规则是分流规则，不是 HTTPS 重写模块；可逐条添加为 REJECT，尤其是 TLS 改写未命中时。不要封锁 qq.com、wxs.qq.com、weixin.qq.com 整域。不要对支付、登录、聊天协议进行解密或修改。
 
-## 微信 1.0（2026-12-14）
+## 微信 1.1（2026-12-14）
+
+- 针对用户反馈公众号文末广告仍出现，改为 Nextin 原生 URL reject-200，精确匹配 `/mp/getappmsgad` 和 `/mp/cps_product_info`，不依赖 JSON 格式或远程脚本下载。
+- Nextin 官方导入格式支持 reject-200，但未列出 reject-dict，因此未直接照搬社区 reject-dict。保留普通文章、阅读统计、相关内容和账号安全接口，不拦截整个公众号域名。
+- 微信独立模块预期 2 条 Rewrite、0 条 Script、6 个 Hostname；综合模块预期 2 条 Rewrite、1 条 Script、9 个 Hostname。订阅地址不变，旧微信脚本保留作回退但不再执行。
+- 新增 66 项合成配置测试全部通过；旧脚本 40 项回归通过。执行 `node WeChat-Native.test.js` 和 `node WeChat-Clean.test.js` 复现；真实微信文章未能从网页工具读取，尚无真机验证。参考 https://github.com/Thelongdarkorg/loon-plugins 和 https://wiki.nextinnet.com/guide/https-rewrite。
+
+### 微信 1.0 历史说明（已被 1.1 替代）
 
 - 公众号：仅对 mp.weixin.qq.com 的 getappmsgad 响应中已知顶层广告数量和广告列表进行原文局部编辑；其他字段、超长数字、账号字段、内容和安全设置保持原样。未知结构和异常响应原样放行。
 - 小程序：wxsmw.wxs.qq.com、wximg.wxs.qq.com 两个精确素材主机来自 Belcheck 的社区抓包记录。

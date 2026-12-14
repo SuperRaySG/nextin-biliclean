@@ -1,0 +1,8 @@
+#!name=Nextin Bili-Probe 0.1 DEV
+#!desc=Pass-through probe only; no body modification; not validated on iOS; use one module only
+
+[Script]
+Bili-Probe = type=http-response, pattern=^https://(?:app\.bilibili\.com|app\.biliapi\.net)(?::443)?(?:/x/resource/show/tab(?:/v2)?|/x/v2/splash/(?:list|show|brand/list|event/list2)|/x/v2/feed/index|/x/v2/feed/index/story|/x/v2/account/mine|/x/v2/feed/index/relate/story)(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/bee0473207bc8b19321e6cc3a8a12d48de97121b/stages/Bili-Probe.js
+
+[MITM]
+hostname = app.bilibili.com, app.biliapi.net

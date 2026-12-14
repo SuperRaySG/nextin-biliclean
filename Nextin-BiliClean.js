@@ -1,4 +1,4 @@
-/* Nextin BiliClean 2.1 - original ad-only JSON response handler.
+/* Nextin BiliClean 2.2 - original ad-only JSON response handler.
  * No external libraries, outbound requests, persistence or account changes.
  * References: historical Cuttlefish endpoint map; UserC23 iOS 9.16.x analysis.
  */
@@ -6,7 +6,7 @@
   'use strict';
   var output = {};
   function log(message) {
-    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 2.1] ' + message); } catch (_) {}
+    try { if (typeof console !== 'undefined' && typeof console.log === 'function') console.log('[BiliClean 2.2] ' + message); } catch (_) {}
   }
   try {
     var raw = $response.body;
@@ -16,13 +16,15 @@
     var host = m[1], path = m[2];
     var app = host === 'app.bilibili.com' || host === 'app.biliapi.net';
     var live = host === 'api.live.bilibili.com';
-    var feed = app && /^\/x\/v2\/feed\/index(?:\/story)?$/.test(path);
+    var feed = app && /^\/x\/v2\/feed\/index(?:\/(?:relate\/)?story)?$/.test(path);
+    var story = feed && /\/story$/.test(path);
+    var mine = app && path === '/x/v2/account/mine';
     var splash = app && /^\/x\/v2\/splash\/(?:list|show|brand\/list|event\/list2)$/.test(path);
     var nav = app && /^\/x\/resource\/show\/tab(?:\/v2)?$/.test(path);
     var cart = app && path === '/x/v2/feed/index/story/cart';
     var liveFeed = live && path === '/xlive/app-interface/v2/index/feed';
     var liveRoom = live && path === '/xlive/app-room/v1/index/getInfoByRoom';
-    if (!(feed || splash || nav || cart || liveFeed || liveRoom)) return $done(output);
+    if (!(feed || splash || nav || cart || liveFeed || liveRoom || mine)) return $done(output);
     log(path + " received; length=" + raw.length);
 
     // Preserve exact numeric tokens (including 64-bit IDs), not rounded JS numbers.
@@ -88,7 +90,34 @@
     }
     function empty(o, k) { if (Array.isArray(o[k]) && o[k].length) { o[k] = []; changed = true; } }
     function remove(o, k) { if (Object.prototype.hasOwnProperty.call(o, k)) { delete o[k]; changed = true; } }
-    if (nav) {
+    // Exact labels from the iOS 9.23 screenshot; never use a broad whitelist.
+    var hiddenServices = ['在用小程序','看视频免流量','个性装扮','游戏中心','漫画','必火推广','工房','能量加油站'];
+    var vipKeys = ['vip_section','vip_section_v2','modular_vip_section'];
+    function mineService(x) {
+      if (!obj(x)) return false;
+      var label = typeof x.title === 'string' ? x.title.trim() : typeof x.name === 'string' ? x.name.trim() : '';
+      // Preserve safety and essential service entries even if advertising metadata exists.
+      return hiddenServices.indexOf(label) !== -1;
+    }
+    function cleanMine(o) {
+      if (!obj(o)) return;
+      vipKeys.forEach(function(k){if (obj(o[k]) || Array.isArray(o[k])) remove(o,k);});
+      ['sections_v2','sections'].forEach(function(k){
+        if (!Array.isArray(o[k])) return;
+        o[k].forEach(function(section){
+          if (!obj(section)) return;
+          vipKeys.forEach(function(key){if (obj(section[key]) || Array.isArray(section[key])) remove(section,key);});
+          filter(section,'items',mineService);
+        });
+      });
+      filter(o,'items',mineService);
+    }
+    if (mine) {
+      cleanMine(d);
+      // Explicitly named layout container only; leave unknown fields and account state intact.
+      if (obj(d.layout)) cleanMine(d.layout);
+      log('mine layout changed=' + changed);
+    } else if (nav) {
       if (Array.isArray(d.bottom)) {
         var count = d.bottom.length;
         filter(d, 'bottom', mallNav);
@@ -102,6 +131,9 @@
       var bannerRemoved = 0, cartRemoved = 0;
       filter(d, 'items', function (x) {
         if (adCard(x) || mallCard(x)) return true;
+        // Inspect known structured ad metadata, not arbitrary video titles or creator names.
+        if (obj(x) && story && obj(x.ad_info) &&
+            [x.ad_info.badge,x.ad_info.ad_mark,x.ad_info.ad_desc,x.ad_info.label].some(badge)) return true;
         if (!obj(x)) return false;
         if (Array.isArray(x.banner_item) && x.banner_item.length) {
           var old = x.banner_item.length;
@@ -111,7 +143,7 @@
           if (old > 0 && x.banner_item.length === 0 &&
               (x.card_goto === 'banner' || (typeof x.card_type === 'string' && /^banner(?:_|$)/.test(x.card_type)))) return true;
         }
-        if (path === '/x/v2/feed/index/story' && Object.prototype.hasOwnProperty.call(x, 'story_cart_icon')) {
+        if (story && Object.prototype.hasOwnProperty.call(x, 'story_cart_icon')) {
           remove(x, 'story_cart_icon'); cartRemoved++;
         }
         return false;

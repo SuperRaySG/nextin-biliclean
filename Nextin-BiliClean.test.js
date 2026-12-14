@@ -48,4 +48,22 @@ test('V2Cart','dedicated ad anchor',()=>assert.deepEqual(JSON.parse(run(cart,wra
 test('V2Cart','unrecognized anchor retained',()=>{let raw=wrap({anchor:{ad_info:{},title:'普通内容'},other:1});assert.equal(run(cart,raw),raw);});
 test('V2Live','nested ad flag',()=>assert.deepEqual(JSON.parse(run(lf,wrap({card_list:[{card_data:{small_card_v1:{is_ad:true}}},n]}))).data.card_list,[n]));
 test('V2Alias','alternate host',()=>assert.deepEqual(items([n,a],story.replace('bilibili.com','biliapi.net')),[n]));
+
+const normalBanner={type:'normal',title:'活动通知'};
+const promotedBanner={type:'ad',title:'商业推广'};
+test('V21Promotion','mixed home banner',()=>assert.deepEqual(items([{card_goto:'banner',banner_item:[normalBanner,promotedBanner]},n],feed),[{card_goto:'banner',banner_item:[normalBanner]},n]));
+test('V21Promotion','all-ad banner wrapper',()=>assert.deepEqual(items([{card_type:'banner_v8',banner_item:[promotedBanner]},n],feed),[n]));
+test('V21Promotion','nested banner ad flag',()=>assert.deepEqual(items([{card_goto:'banner',banner_item:[normalBanner,{ad_info:{creative_id:8}}]}],feed),[{card_goto:'banner',banner_item:[normalBanner]}]));
+test('V21Promotion','story commercial icon',()=>assert.deepEqual(items([{...n,story_cart_icon:{url:'https://example.invalid/shop'},image_infos:[1],game_info:{id:2}}]),[{...n,image_infos:[1],game_info:{id:2}}]));
+test('V21Promotion','goto_icon commercial badge',()=>assert.deepEqual(items([n,{card_goto:'av',goto_icon:{text:'创作推广'}}],feed),[n]));
+test('V21Promotion','story icon alternate host',()=>assert.deepEqual(items([{...n,story_cart_icon:{id:1}}],story.replace('bilibili.com','biliapi.net')),[n]));
+test('V21Safe','ordinary goto icon',()=>assert.deepEqual(items([{...n,goto_icon:{text:'竖屏'}}]),[{...n,goto_icon:{text:'竖屏'}}]));
+test('V21Safe','ordinary banner and title',()=>{const raw=wrap({items:[{card_goto:'banner',banner_item:[normalBanner]}, {title:'红果短剧推广解析'}]});assert.equal(run(feed,raw),raw);});
+test('V21Safe','empty banner unchanged',()=>{const raw=wrap({items:[{card_goto:'banner',banner_item:[]}]});assert.equal(run(feed,raw),raw);});
+test('V21Safe','unknown wrapper retains main item',()=>assert.deepEqual(items([{...n,banner_item:[promotedBanner]}],feed),[{...n,banner_item:[]}]));
+test('V21Safe','normal live banner survives',()=>assert.deepEqual(items([{card_goto:'banner',banner_item:[{ad_info:{is_ad_loc:true},type:'normal'}]}],feed),[{card_goto:'banner',banner_item:[{ad_info:{is_ad_loc:true},type:'normal'}]}]));
+test('V21Safe','home shopping icon outside story untouched',()=>{const raw=wrap({items:[{...n,story_cart_icon:{id:1}}]});assert.equal(run(feed,raw),raw);});
+test('V21Safe','nested 64-bit identifier exact',()=>{const raw='{"code":0,"data":{"items":[{"card_goto":"banner","banner_item":[{"type":"normal","id":9223372036854775807},{"type":"ad"}]}]}}';const out=run(feed,raw);assert(out.includes('9223372036854775807'));assert(!out.includes('"type":"ad"'));});
+test('V21Safe','story safety fields preserved',()=>{const d={items:[{...n,story_cart_icon:{id:1},teenagers_mode:1}],content_filter:{enabled:true}};assert.deepEqual(JSON.parse(run(story,wrap(d))).data,{...d,items:[{...n,teenagers_mode:1}]});});
+
 console.log('SUMMARY',JSON.stringify(groups));if(Object.values(groups).some(x=>x.fail))process.exitCode=1;

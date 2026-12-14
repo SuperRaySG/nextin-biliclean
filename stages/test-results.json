@@ -1,0 +1,5 @@
+{
+  "runtime": "Executed V8 synthetic JavaScript tests, not Node.js or iOS",
+  "passed": 42,
+  "failures": []
+}

@@ -1,5 +1,5 @@
-#!name=Personal Nextin Clean 1.1
-#!desc=Bilibili 2.0 + WeChat 1.1; native article-ad reject
+#!name=Personal Nextin Clean 1.2
+#!desc=Bilibili 2.0 + WeChat 1.2; targeted article ad JSON
 
 [URL Rewrite]
 ^https://(?:wxsmw\.wxs\.qq\.com|wximg\.wxs\.qq\.com|wxsnsdy\.wxs\.qq\.com|wxsnsdythumb\.wxs\.qq\.com|wxsmsdy\.video\.qq\.com)(?::443)?(?:/|\?|$) url reject-200
@@ -7,6 +7,8 @@
 
 [Script]
 BiliClean = type=http-response, pattern=^https://(?:(?:app\.bilibili\.com|app\.biliapi\.net)(?::443)?/x/(?:resource/show/tab(?:/v2)?|v2/(?:feed/index(?:/story(?:/cart)?)?|splash/(?:list|show|brand/list|event/list2)))|api\.live\.bilibili\.com(?::443)?/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoByRoom))(?:\?|$), requires-body=true, binary-body-mode=false, max-size=3145728, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b448e4e2f40bcacaf5361d70cfdcba259de3ab27/Nextin-BiliClean.js
+
+WeChatArticleExt = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/mp/getappmsgext(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b725621618004b2967b5b1325a13acdd29235cb4/WeChat-Clean.js
 
 [MITM]
 hostname = app.bilibili.com, app.biliapi.net, api.live.bilibili.com, mp.weixin.qq.com, wxsmw.wxs.qq.com, wximg.wxs.qq.com, wxsnsdy.wxs.qq.com, wxsnsdythumb.wxs.qq.com, wxsmsdy.video.qq.com

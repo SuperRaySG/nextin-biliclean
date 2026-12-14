@@ -1,0 +1,11 @@
+#!name=Nextin WeChat Endpoint Trial 1.7 DEV
+#!desc=Native article ad endpoints and optional recommendation cleanup; no remote scripts; unverified on device
+
+# Independent endpoint trial, not a copy of third-party plugin.
+# Recommendation row also hides ordinary recommendations; remove that row if wanted.
+[URL Rewrite]
+^https://mp\.weixin\.qq\.com(?::443)?/mp/(?:getappmsgad|cps_product_info)(?:\?|$) url reject-200
+^https://mp\.weixin\.qq\.com(?::443)?/mp/(?:masonryfeed|relatedarticle|relatedsearchword)(?:\?|$) url reject-200
+
+[MITM]
+hostname = mp.weixin.qq.com

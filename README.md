@@ -1,3 +1,37 @@
+# 个人 Nextin 净化规则 / Personal Nextin Clean
+
+个人使用的 Nextin 净化模块，按应用独立维护，保留原 B 站订阅地址。仓库为 Public，仅包含规则及合成测试，不包含账号、订阅凭据或抓包个人信息。
+
+## 订阅入口
+
+| 模块 | 地址 |
+|---|---|
+| B站 + 微信总模块 | https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/main/Personal-Nextin-Clean.sgmodule |
+| 微信独立模块 | https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/main/WeChat-Clean.sgmodule |
+| B站独立模块（原地址不变） | https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/main/Nextin-BiliClean.sgmodule |
+| 微信精确域名规则（可选，分流层手动配置） | https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/main/WeChat-AdDomains.list |
+
+使用总模块时停用独立 B 站和微信模块，避免重复改写；若原会员购规则真机有效且总模块无法替代，恢复原规则并避免同一接口的重复响应脚本。HTTPS 重写仅在规则模式使用。微信域名规则是分流规则，不是 HTTPS 重写模块；可逐条添加为 REJECT，尤其是 TLS 改写未命中时。不要封锁 qq.com、wxs.qq.com、weixin.qq.com 整域。不要对支付、登录、聊天协议进行解密或修改。
+
+## 微信 1.0（2026-12-14）
+
+- 公众号：仅对 mp.weixin.qq.com 的 getappmsgad 响应中已知顶层广告数量和广告列表进行原文局部编辑；其他字段、超长数字、账号字段、内容和安全设置保持原样。未知结构和异常响应原样放行。
+- 小程序：wxsmw.wxs.qq.com、wximg.wxs.qq.com 两个精确素材主机来自 Belcheck 的社区抓包记录。
+- 朋友圈等场景：wxsnsdy.wxs.qq.com、wxsnsdythumb.wxs.qq.com、wxsmsdy.video.qq.com 三个精确素材主机参考社区规则；未独立抓包确认本机用途。仅拦截素材不保证删除整个广告卡片。
+- 五个精确主机在模块中采用 HTTPS URL reject-200，另附可选分流规则（不依赖 TLS 改写）。不封锁正常文章、公共 CDN、登录或支付。不伪造激励广告奖励。
+- 尚未解决微信私有协议中的朋友圈原生广告、小程序自有后端广告、视频号原生广告及可能的空白占位。未做 iOS 真机测试。
+
+来源（仅参考接口和域名，自行实现脚本，未复制社区程序）：
+- https://github.com/belcheckyoung/Belcheck-QX-AdBlock （2026 年 10 月抓包反馈；已读取其公众号重写、素材规则和脚本的结构）
+- https://github.com/Thelongdarkorg/loon-plugins （2026-11-05 微信插件说明）
+- https://clashios.app/stoverride/lodepuly_vpn_tool/WexinMiniPrograms_Remove_ads
+- https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/issues/519
+- https://nextin.wiki/docs/features/https-rewrite/
+
+测试：`node WeChat-Clean.test.js`；本次 V8 Node API 模拟环境 40/40，记录见 WeChat-Clean-test-results.txt。此结果仅为合成输入及 URL 规则测试，不等于 Nextin 真机效果。
+
+## B站历史版本说明（保留）
+
 # Nextin BiliClean V2.0
 
 Public repository; targeted JSON ad and member-shop UI filtering. No external runtime dependencies, no account changes, no safety or age-control changes.
@@ -9,3 +43,4 @@ Disable previous overlapping Bilibili modules when testing this version; restore
 V2.0 includes member-shop bottom navigation, explicit mall card metadata, Story commercial anchor and nested live ad flag, plus a narrowly scoped alternative app hostname. Normal videos, unknown data, nonad live cards and safety controls are preserved. No title blacklist. Protobuf/gRPC not yet implemented; no device validation. Source references: UserC23/bilibili-ads-loon, teaoea/shell BilibiliEnhance README, app2smile/rules navigation behavior. Original implementation, not copied external scripts.
 
 Run `node Nextin-BiliClean.test.js` locally. Latest synthetic run used V8 with a Node API compatibility shim; results in Nextin-BiliClean-test-results.txt.
+

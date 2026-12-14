@@ -1,9 +1,12 @@
-#!name=Nextin WeChat Clean 1.1
-#!desc=Native article-ad and product-ad reject; five exact media hosts
+#!name=Nextin WeChat Clean 1.2
+#!desc=Native article-ad reject plus targeted getappmsgext response cleanup
 
 [URL Rewrite]
 ^https://(?:wxsmw\.wxs\.qq\.com|wximg\.wxs\.qq\.com|wxsnsdy\.wxs\.qq\.com|wxsnsdythumb\.wxs\.qq\.com|wxsmsdy\.video\.qq\.com)(?::443)?(?:/|\?|$) url reject-200
 ^https://mp\.weixin\.qq\.com(?::443)?/mp/(?:getappmsgad|cps_product_info)(?:\?|$) url reject-200
+
+[Script]
+WeChatArticleExt = type=http-response, pattern=^https://mp\.weixin\.qq\.com(?::443)?/mp/getappmsgext(?:\?|$), requires-body=true, binary-body-mode=false, max-size=2097152, timeout=5, script-path=https://raw.githubusercontent.com/SuperRaySG/nextin-biliclean/b725621618004b2967b5b1325a13acdd29235cb4/WeChat-Clean.js
 
 [MITM]
 hostname = mp.weixin.qq.com, wxsmw.wxs.qq.com, wximg.wxs.qq.com, wxsnsdy.wxs.qq.com, wxsnsdythumb.wxs.qq.com, wxsmsdy.video.qq.com

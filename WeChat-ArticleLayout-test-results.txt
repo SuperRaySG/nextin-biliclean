@@ -1,3 +1,9 @@
+WeChat CSS 1.5 Preview, 2026-12-14
+- V8 Node-API shim: 31/31 script checks PASS. Actual Chromium: 21/21 synthetic layout checks PASS. CSS FNV-1a b5e75a10, 2048 characters; verified against script commit 0edcc72975c9c9a7e51166f48d9ec4bf853bd2b4.
+- Seven synthetic ad slots/wrappers: box height, top/bottom margin, top/bottom padding all zero. Twelve normal/safety/mixed elements preserved. Dynamic insertion collapsed; insertion of normal content restored wrapper visibility.
+- WebKit unavailable in local runtime; no iOS/Nextin device test. Two previously provided live article URLs inaccessible. Selector names other than historical #gdt_area, #js_bottom_ad_area, .js_ad_link[data-aid][data-pt], .rich_media_extra and .line_tips_wrp remain candidates. Parent match requires explicit ad-wrapper naming and direct ad child, no unrelated element children; CSS cannot distinguish arbitrary direct text nodes. No generic blank-block deletion or CSP changes.
+- Independent module commit f31176cddab9078d48bac8453d26e0555874c494 readback verified; other WeChat filters and main combined safe mode unchanged. Candidate only, not live-confirmed.
+
 WeChat ArticleLayout 1.4, 2026-12-14
 Actual local Node.js 22: TOTAL 26 PASS.
 Actual local Chromium (Playwright): 15/15 checks passed.

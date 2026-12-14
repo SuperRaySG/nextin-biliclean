@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const code=fs.readFileSync(__dirname+'/WeChat-ArticleLayout.js','utf8');
 const url='https://mp.weixin.qq.com/s/test-id';
 const fixture='<!doctype html><html><head><title>Sample</title></head><body><div id="js_content"><img id="normal_image" src="data:,x"><p>Text</p></div><div id="js_bottom_ad_area" style="height:240px;margin:10px 0;padding:5px">Ad placeholder</div><div id="comments">Comments</div><div id="js_bottom_ad_area_extra">Other</div><div id="safety_notice">Notice</div></body></html>';
-const style='<style id="nextin-wx-layout-13">#js_bottom_ad_area{display:none!important}</style>';
+const style='<style id="nextin-wx-layout-14">#js_bottom_ad_area,#gdt_area,.js_ad_link[data-aid][data-pt],#js_content #js_ad_area,#js_content mp-common-ad,#js_comment_ad_area,#js_cmt_ad_area{display:none!important}</style>';
 function run(u,b,headers={'Content-Type':'text/html; charset=utf-8'},statusCode=200){let result,calls=0;vm.runInNewContext(code,{$request:{url:u},$response:{body:b,headers,statusCode},$done:x=>{result=x;calls++}},{timeout:1000});assert.equal(calls,1);return result.body===undefined?b:result.body;}
 let n=0;function test(name,f){f();n++;console.log('PASS '+name);}
 const patched=run(url,fixture);
